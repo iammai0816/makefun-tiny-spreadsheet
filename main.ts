@@ -38,8 +38,7 @@ const dp=new Map();
 for(const f of Fm){const S=new Set(),Q=[];nm(f.ast,S,Q);const o=[];for(const k of S){const g=cells.get(k);g&&g.ast&&o.push(g)}for(const q of Q)for(const g of Fm)if(g.c>=q[0]&&g.c<=q[2]&&g.r>=q[1]&&g.r<=q[3])o.push(g);dp.set(f,o)}
 const circ=new Set();
 for(const f of Fm){const z=new Set([f]),s=[...dp.get(f)];while(s.length){const w=s.pop();if(w===f){circ.add(f);break}if(!z.has(w)){z.add(w);s.push(...dp.get(w))}}}
-const gt=(c,r)=>{const x=cells.get(r*32+c);if(!x)return null;if(x.ast){if(circ.has(x))return C;if(x.v===undefined)x.v=rs(ev(x.ast))}return x.v};
-const rs=v=>v==null?0:v;
+const gt=(c,r)=>{const x=cells.get(r*32+c);if(!x)return null;if(x.ast){if(circ.has(x))return C;if(x.v===undefined)x.v=ev(x.ast)??0}return x.v};
 const rc=n=>n[0]=='g'?n[1]:null;
 const al=q=>{const o=[];for(let r=q[1];r<=q[3];r++)for(let c=q[0];c<=q[2];c++)o.push(gt(c,r));return o};
 const ns=a=>{const o=[];for(const n of a){const q=rc(n);if(q){for(const v of al(q)){if(E(v))return v;v===+v&&o.push(v)}}else{const v=TN(ev(n));if(E(v))return v;o.push(v)}}return o};
